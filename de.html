@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pioneer Tablet — Spielanleitung und Modder-SDK</title>
+<meta name="description" content="Deine Fabrik im Blick, direkt auf dem Tablet in Satisfactory. Richte das Fadenkreuz auf ein Förderband, prüfe den Durchsatz und finde heraus, warum eine Maschine stillsteht. Auch deinen Produktionsplan kannst du direkt vor Ort öffnen.">
+<meta name="theme-color" content="#0b171f">
+<link rel="stylesheet" href="docs/site.css">
+<link rel="alternate" hreflang="en" href="index.html">
+</head>
+<body id="top">
+<header><nav class="shell" aria-label="Navigation">
+<a class="brand" href="#top" aria-label="Pioneer OS"><i aria-hidden="true"></i>PIONEER OS</a>
+<a class="start" href="#start">Einstieg</a><a href="#guide">Spielanleitung</a><a href="#sdk">SDK</a>
+<a class="gh" href="https://github.com/DerDoesewicht/PioneerTablet">GitHub ↗</a>
+<a class="lang" hreflang="en" href="index.html" aria-label="English">EN</a>
+</nav></header>
+<main>
+<div class="intro"><div class="hero shell">
+<div><div class="kicker">Satisfactory &nbsp; / &nbsp; Mod-Handbuch &nbsp; / &nbsp; 0.7.2</div>
+<h1>Pioneer Tablet</h1>
+<p><strong>Deine Fabrik im Blick, direkt auf dem Tablet in Satisfactory.</strong> Richte das Fadenkreuz auf ein Förderband, prüfe den Durchsatz und finde heraus, warum eine Maschine stillsteht. Auch deinen Produktionsplan kannst du direkt vor Ort öffnen.</p>
+
+<div class="actions"><a href="#start">Loslegen &nbsp;↓</a><a href="#sdk">Modder-SDK</a></div>
+</div>
+<figure><a class="photo" href="docs/images/desktop.png"><img src="docs/images/desktop.png" alt="Pioneer OS mit zwölf Favoriten und Widgets für Strom, Maschinen und Meldungen" width="1770" height="1106" fetchpriority="high"></a>
+<figcaption>Die drei Widgets rechts zeigen Strom, laufende Maschinen und aktuelle Meldungen. In dieser Fabrik laufen 220 von 459 Maschinen. Mit Factory Doctor kannst du nach den Ursachen suchen.</figcaption></figure>
+</div></div>
+<div class="columns shell">
+<aside aria-label="Inhalt"><b>Einstieg</b>
+<a href="#dein-erstes-tablet">Dein erstes Tablet</a>
+<a href="#zwei-arten-der-bedienung">Zwei Arten der Bedienung</a>
+<a href="#welche-app-brauche-ich">Welche App brauche ich?</a>
+<a href="#optionale-pioneer-integrationen">Optionale Pioneer-Integrationen</a>
+<a href="#ein-eigenes-widget-entwickeln">Ein eigenes Widget entwickeln</a>
+<b>Spielanleitung</b>
+<a href="#eine-stockende-produktionslinie-untersuchen">Eine stockende Produktionslinie untersuchen</a>
+<a href="#desktop-und-fenster">Desktop und Fenster</a>
+<a href="#alle-apps">Alle Apps</a>
+<a href="#meldungen-und-einstellungen">Meldungen und Einstellungen</a>
+<a href="#mehrspieler">Mehrspieler</a>
+<a href="#arcade">Arcade</a>
+<b>Modder-SDK</b>
+<a href="#schichtzähler-ausprobieren">Schichtzähler ausprobieren</a>
+<a href="#eigene-karte-entwickeln">Eigene Karte entwickeln</a>
+<a href="#vor-der-veröffentlichung-prüfen">Vor der Veröffentlichung prüfen</a>
+</aside>
+<article><section id="start"><span class="tag">01 &nbsp; / &nbsp; Einstieg</span>
+<h2 id="dein-erstes-tablet">Dein erstes Tablet</h2>
+<ol type="1">
+<li>Installiere <strong>Pioneer Tablet</strong> mit dem <a href="https://ficsit.app/">Satisfactory Mod Manager</a> in deinem Spielprofil. Auf Server und Clients muss dieselbe Modversion installiert sein.</li>
+<li>Schalte <strong>Pioneer Tablet</strong> im <strong>HUB auf Stufe 1</strong> für <strong>10 Eisenplatten und 5 Kabel</strong> frei.</li>
+<li>Stelle ein Tablet in der <strong>Ausrüstungswerkstatt</strong> für <strong>5 Eisenplatten und 2 Kabel</strong> her. Rüste es in einem Handplatz aus.</li>
+<li>Ziele bei gesenktem Tablet einige Sekunden auf ein Förderband. Ein <strong>Linksklick</strong> öffnet die Details. Ziele ins Leere und klicke links, um den Desktop zu öffnen.</li>
+</ol>
+<p><strong>Version 0.7.2</strong> · SML <code>^3.12.1</code> · Spielbuild <code>&gt;=520140</code> · Deutsch und Englisch. Das Tablet funktioniert eigenständig. Die vier Integrationen weiter unten sind optional. Dieses Repository enthält die Dokumentation, Screenshots und das Local-Card-SDK. Die spielbare Mod installierst du separat.</p>
+<h2 id="zwei-arten-der-bedienung">Zwei Arten der Bedienung</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Mit ausgerüstetem Tablet</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gesenkt lassen</td>
+<td>Zwölf Favoriten und drei Widgets im Blick behalten. Beim Zielen auf ein Band, einen Lift oder ein Rohr erscheinen Durchsatz und Auslastung.</td>
+</tr>
+<tr class="even">
+<td>Linksklick</td>
+<td>Erkanntes Ziel untersuchen oder Pioneer OS öffnen. Eine Kachel startet die App direkt auf dem Tablet.</td>
+</tr>
+<tr class="odd">
+<td>Rechtsklick bei gesenktem Tablet</td>
+<td>Fensterauswahl für kompatible Mods öffnen.</td>
+</tr>
+<tr class="even">
+<td>Startseite oder Esc</td>
+<td>Zum Desktop zurückkehren oder das Tablet senken. Separate Modfenster verwenden ihre eigene Bedienung.</td>
+</tr>
+<tr class="odd">
+<td>Strg + Umschalt + Rücktaste</td>
+<td>Aktive Tablet-Oberfläche schliessen, wenn sie keine Eingaben mehr annimmt.</td>
+</tr>
+</tbody>
+</table>
+</div><a class="photo" href="docs/images/lowered.png"><img src="docs/images/lowered.png" alt="Das gesenkte Tablet zeigt die Apps und drei Messwerte direkt in der Spielwelt" width="1418" height="731" loading="lazy"></a>
+<p>Unter <strong>Anpassen</strong> wählst du zwölf gemeinsame Favoriten und drei Widgets <strong>pro Ansicht</strong>. Lass dir unterwegs Strom, laufende Maschinen und Meldungen anzeigen. Auf dem geöffneten Tablet kannst du stattdessen Lager, Bahnverkehr und Timer einblenden. Graue Einträge zeigen ihren belegten Platz. Eine freie Auswahl ändert nur den angeklickten Platz.</p>
+<h2 id="welche-app-brauche-ich">Welche App brauche ich?</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Aufgabe</th>
+<th>Apps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stromreserven und inaktive Rezepte prüfen</td>
+<td><strong>Power Control</strong> und <strong>Factory Monitor</strong></td>
+</tr>
+<tr class="even">
+<td>Störungen finden, Maschinen untersuchen und einstellen</td>
+<td><strong>Factory Doctor</strong>, <strong>Smart Scanner</strong> und <strong>Remote Control</strong></td>
+</tr>
+<tr class="odd">
+<td>Einen Teil der Fabrik überwachen</td>
+<td><strong>Factory Manager</strong> und <strong>Pioneer Maps</strong></td>
+</tr>
+<tr class="even">
+<td>Die Arbeit im Team koordinieren</td>
+<td><strong>Notizen</strong>, <strong>Timer</strong>, <strong>Pioneer Chat</strong> und <strong>Meldungen</strong></td>
+</tr>
+<tr class="odd">
+<td>Screenshots ansehen, Erfolge prüfen oder sechs Minispiele spielen</td>
+<td><strong>Galerie</strong>, <strong>Erfolge</strong> und <strong>Pioneer Arcade</strong></td>
+</tr>
+<tr class="even">
+<td>Design, Helligkeit, Bewegung und Sprache ändern</td>
+<td><strong>Settings</strong></td>
+</tr>
+<tr class="odd">
+<td>Karten und Widgets anderer Mods verwenden</td>
+<td><strong>Mod Apps</strong></td>
+</tr>
+</tbody>
+</table>
+</div><p><a href="#guide">Alle 19 Kacheln, Messwerte, Serverrechte und Spielsteuerung ansehen →</a></p>
+<h2 id="optionale-pioneer-integrationen">Optionale Pioneer-Integrationen</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Installierte Mod</th>
+<th>Auf dem Tablet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/DerDoesewicht/PioneerProductionPlanner">Production Planner</a></td>
+<td>Produktionspläne öffnen und im Planner Projektbereiche bearbeiten.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/DerDoesewicht/PioneerStorageControl">Storage Control</a></td>
+<td>Bestände, Regeln und Aufträge prüfen. Kompatible Versionen liefern auch Nachschubmeldungen an Pioneer OS.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/DerDoesewicht/PioneerTrainControl">Train Control</a></td>
+<td>Züge und Fahrpläne verwalten.</td>
+</tr>
+<tr class="even">
+<td>Sign Control</td>
+<td>Sichtweite von Schildern einstellen. Texte bearbeitest du am Schild.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Fehlende Integrationen erscheinen abgedunkelt. Jede optionale Mod hat eigene Voraussetzungen. Falls eine kompatible Mod auf dem Tablet nicht öffnet, wähle <strong>Im Fenster öffnen</strong>.</p>
+<h2 id="ein-eigenes-widget-entwickeln">Ein eigenes Widget entwickeln</h2>
+<p>Eine C++-Mod kann mit <strong>Local Card v1</strong> einen Messwert, eine Detailansicht und bis zu sechs Aktionen anbieten. Die Registrierung läuft direkt im Spielprozess über Unreals Modular Features. Deine Mod funktioniert auch ohne installiertes Tablet.</p>
+<p><a href="#sdk">Schichtzähler Schritt für Schritt einbauen →</a> · <a href="SDK/PioneerTabletExtension.h" download="PioneerTabletExtension.h">Schnittstelle</a> · <a href="SDK/ShiftCounter.h" download="ShiftCounter.h">Beispiel</a></p>
+<p>Gib bei einer Fehlermeldung Spielbuild, SML- und Tablet-Version, deine Rolle als Host oder Client und die Schritte zum Nachstellen an. Entferne Spieler-IDs und persönliche Pfade aus öffentlichen Protokollen.</p>
+</section>
+<section id="guide"><span class="tag">02 &nbsp; / &nbsp; Spielanleitung</span>
+<h2 id="eine-stockende-produktionslinie-untersuchen">Eine stockende Produktionslinie untersuchen</h2>
+<p>Deine Fabrik liefert weniger modulare Rahmen als erwartet. Bevor du den Takt eines Assemblers änderst, prüfe zuerst, was ihn tatsächlich erreicht.</p>
+<ol type="1">
+<li><strong>Auf das Eingangsband zielen.</strong> Halte das Fadenkreuz bei gesenktem Tablet aus höchstens 25 m Entfernung ruhig. Bei <code>~90 / 270 Stk./min</code> nutzt das Band ungefähr ein Drittel seiner Kapazität. Vergleiche den Durchsatz mit dem Bedarf des Rezepts. Ein wenig genutztes Band allein beweist noch keinen Engpass.</li>
+<li><strong>Assembler untersuchen.</strong> Ziele auf die Maschine und öffne den Smart Scanner mit einem Linksklick. Prüfe Rezept, Zutaten, Strom und Ausgang. Ist der Ausgang voll, verfolge den Weg des Produkts bis zum nächsten Abnehmer.</li>
+<li><strong>Restliche Linie prüfen.</strong> Factory Doctor zeigt pro Maschine den ersten passenden Befund und schlägt einen Prüfschritt vor. Standby und normales Warten zählen nicht als Fehler. Aktualisiere die Ansicht nach der Korrektur.</li>
+<li><strong>Suche eingrenzen.</strong> Stelle dich in die Mitte der Linie. Gib in Factory Manager einen Namen und einen Radius zwischen 25 und 1.000 m ein. Wähle <strong>Hier anlegen</strong> und bestätige. Verwende die Gruppe als Filter in Factory Doctor oder Remote Control.</li>
+<li><strong>Bei Bedarf eine Maschine einstellen.</strong> Wähle in Remote Control eine Produktionsmaschine und bestätige die Änderung. Der Host und freigeschaltete Spieler können Standby, Betrieb, Takt und passende freigeschaltete Rezepte wählen. Für einen Rezeptwechsel muss die Produktion im Standby stillstehen. Beide Inventare müssen leer sein. Nach 30 Sekunden kann die Auswahl ablaufen. Öffne dann die Details erneut.</li>
+</ol>
+<p>Pro Welt lassen sich bis zu 24 kreisförmige Gruppen speichern. Sie umfassen alle Stockwerke und dürfen sich überlappen. Beim Löschen einer Gruppe bleiben die Maschinen erhalten. Taktänderungen beachten die aktuellen Maschinengrenzen und können erst im nächsten Zyklus greifen.</p>
+<h3 id="messwerte-lesen">Messwerte lesen</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Ziel</th>
+<th>Anzeige</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Förderband oder Lift</td>
+<td>Stück pro Minute. Ein verfügbarer Bandmonitor liefert seinen Durchschnitt. Sonst kennzeichnet <code>~</code> eine lokale Schätzung. Warte etwa zwei Sekunden auf den ersten Wert. Bis ein Stillstand als null erscheint, können acht Sekunden vergehen.</td>
+</tr>
+<tr class="even">
+<td>Rohr</td>
+<td>Absoluter Durchfluss in m³/min und das Limit des Spiels. Bei 480 von 600 m³/min beträgt die Auslastung 80 %. Die Richtung wird nicht angezeigt.</td>
+</tr>
+<tr class="odd">
+<td>Weitere Ziele</td>
+<td>Maschinen, Container, Strommasten, Bahnhöfe, Schienenfahrzeuge, Güterwagen und Schilder untersuchen. Ziele für den Desktop ins Leere.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Kurze Bandstücke, niedrige Bildraten und verzögerte Mehrspielerdaten können Messwerte beeinflussen. Gegenstände und Flüssigkeiten bleiben bei der Messung unberührt.</p>
+<h2 id="desktop-und-fenster">Desktop und Fenster</h2>
+<a class="photo" href="docs/images/customize.png"><img src="docs/images/customize.png" alt="Dropdowns für gemeinsame Apps und die Widgets beider Ansichten" width="1706" height="1053" loading="lazy"></a>
+<p>Öffne <strong>Anpassen</strong>. Beide Ansichten teilen sich zwölf Favoriten. Unter <strong>Offen</strong> und <strong>Gesenkt</strong> wählst du je drei Widgets. Ein grauer Eintrag zeigt, auf welchem Platz er bereits liegt. Um eine App von Platz 12 auf Platz 1 zu verschieben, ersetze sie zuerst auf Platz 12 durch eine freie App. Danach kannst du sie für Platz 1 auswählen.</p>
+<p>Die neun eingebauten Widgets zeigen Strom, Produktion, Meldungen, Bahnverkehr, Notizen, Timer, Chat, Erfolge und Lager. Weitere Mods können eigene Widgets ergänzen. <strong>Offen nach Gesenkt kopieren</strong> kopiert einmalig die drei Widgets. <strong>Alles zurücksetzen</strong> stellt beide Ansichten und die gemeinsamen Favoriten wieder her.</p>
+<a class="photo" href="docs/images/window-picker.png"><img src="docs/images/window-picker.png" alt="Fensterauswahl nach Rechtsklick mit der alternativen Aktion Im Tablet öffnen" width="2559" height="1439" loading="lazy"></a>
+<p>Öffne die Fensterauswahl bei gesenktem Tablet mit einem <strong>Rechtsklick</strong>. Klicke auf eine kompatible App für ihr separates Fenster oder wähle darunter <strong>Im Tablet öffnen</strong>. Auf dem normalen Desktop ist die Reihenfolge umgekehrt. Im gesenkten Zustand kannst du Werte ablesen. Die Kacheln reagieren erst nach dem Öffnen auf Klicks.</p>
+<h2 id="alle-apps">Alle Apps</h2>
+<a class="photo" href="docs/images/apps.png"><img src="docs/images/apps.png" alt="Oberer Teil der App-Liste mit Integrationen und integrierten Werkzeugen" width="1831" height="1067" loading="lazy"></a>
+<p>Oben stehen die optionalen Integrationen <strong>Production Planner</strong>, <strong>Storage Control</strong>, <strong>Train Control</strong> und <strong>Sign Control</strong>. Fehlende Apps erscheinen abgedunkelt. Sign Control stellt die Sichtweite ein. Texte bearbeitest du direkt am Schild.</p>
+<p><strong>Factory Monitor</strong> zeigt bis zu 24 Rezepte und stellt die mit den meisten inaktiven Maschinen nach oben. Nutze die Liste als Ausgangspunkt für die Fehlersuche. <strong>Power Control</strong> zeigt Produktion, Verbrauch, Kapazität, Speicher und ausgelöste Sicherungen. Die Summe kann getrennte Stromnetze enthalten. Prüfe deshalb das betroffene Netz einzeln.</p>
+<p><strong>Pioneer Maps</strong> zeigt Standort und Blickrichtung. Ziehe die Karte zum Verschieben und zoome mit dem Mausrad. Fundamente, Bauten, Lager, Bänder, Rohre, Strom, Gleise, Verkehr, Gelände und Erze sind einzeln schaltbar. Wähle nach einem Umbau <strong>Neu lesen</strong>. Entfernte Objekte können fehlen, wenn dein Spiel sie noch nicht geladen hat. Für eine bearbeitbare Projektfläche öffnest du den Bereichseditor im Production Planner.</p>
+<a class="photo" href="docs/images/apps-more.png"><img src="docs/images/apps-more.png" alt="Weitere Apps mit Galerie, Erfolgen, Factory Doctor, Remote Control, Factory Manager, Smart Scanner und Mod Apps" width="1738" height="1041" loading="lazy"></a>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>App</th>
+<th>Anzeige und Speicherung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notizen</td>
+<td>Bis zu 24 lokale Aufgaben und 12 Teamaufgaben im Spielstand. Spieler können Teamaufgaben abhaken. Nur der Ersteller kann sie löschen.</td>
+</tr>
+<tr class="even">
+<td>Timer</td>
+<td>Countdown und Stoppuhr für diese Sitzung. Eine abgelaufene Zeit kann beim erneuten Ausrüsten gemeldet werden.</td>
+</tr>
+<tr class="odd">
+<td>Pioneer Chat</td>
+<td>Die letzten acht Nachrichten dieser Sitzung. Nachrichten und Aufgaben umfassen je bis zu 120 Zeichen.</td>
+</tr>
+<tr class="even">
+<td>Galerie</td>
+<td>Bis zu 120 lokale PNG- oder JPEG-Screenshots mit höchstens 24 MiB pro Bild. Die Bilder bleiben auf deinem Rechner.</td>
+</tr>
+<tr class="odd">
+<td>Erfolge</td>
+<td>Sechs lokale Abzeichen für Produktion und Arcade.</td>
+</tr>
+<tr class="even">
+<td>Mod Apps</td>
+<td>Von anderen Mods registrierte Karten. Ohne aktive Erweiterung bleibt die Liste leer. Siehe <a href="#sdk">SDK</a>.</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="meldungen-und-einstellungen">Meldungen und Einstellungen</h2>
+<a class="photo" href="docs/images/notifications.png"><img src="docs/images/notifications.png" alt="Zugstörungen und Nachschubanforderungen in der Meldungsliste" width="1749" height="1037" loading="lazy"></a>
+<p><strong>Meldungen</strong> speichert die letzten 32 Ereignisse der Sitzung. Dazu gehören Zugstörungen, niedrige Stromreserve, Timer, Chat und Nachschubbedarf kompatibler Storage-Control-Versionen. Wenn kein Bedarf mehr offen ist, kann auch eine andere Quelle geliefert haben. Du kannst die HUD-Hinweise stummschalten und den Verlauf behalten. Fabrikberichte aktualisieren sich alle paar Sekunden.</p>
+<a class="photo" href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Einstellungen mit orangefarbenem Design, 90 Prozent Helligkeit, Spielsprache und leichter Mitbewegung" width="1717" height="1038" loading="lazy"></a>
+<p><strong>Settings</strong> speichert Design in Orange oder Blau, Helligkeit von 35 bis 100 %, Mitbewegung und Sprache lokal. Wähle Deutsch, Englisch oder die Spielsprache. Falls die Eingabe hängen bleibt, schliesst <strong>Strg + Umschalt + Rücktaste</strong> die aktive Tablet-Oberfläche.</p>
+<h2 id="mehrspieler">Mehrspieler</h2>
+<p>Installiere auf Server und Clients dieselbe Tablet-Version. Alle Spieler mit Tablet dürfen Maschinen prüfen und scannen. Nur der lokale Host und ausdrücklich freigeschaltete Spieler dürfen Maschinen und Gruppen ändern.</p>
+<p><strong>Lokal gehostete Welt.</strong> Öffne als Host <strong>Factory Manager → Freigaben für diese Welt</strong>. Prüfe die Spieler-ID und bestätige <strong>Freigeben</strong> oder <strong>Entziehen</strong>. Eine Welt speichert bis zu 32 Freigaben. Gäste ohne stabile Online-ID können keine Bearbeitungsrechte erhalten.</p>
+<p><strong>Dedizierter Server.</strong> Kopiere in <strong>Factory Manager</strong> den vollständigen Wert unter <strong>Eigene ID für den Server</strong> einschliesslich <code>id:</code>. Stoppe den Server, bearbeite die aktive <code>Game.ini</code> und starte ihn neu. Ersetze den Platzhalter und verwende pro Spieler eine Zeile.</p>
+<pre class="ini"><code>[PioneerTablet.Remote]
++EditorId=id:PLAYER_ID</code></pre>
+<p>Die Konfiguration gilt für alle Welten des Servers. Entferne eine Freigabe bei gestopptem Server und starte ihn danach neu. Eine zusätzliche Freigabe im Spielstand bleibt unabhängig gültig. Entziehe diese ebenfalls als lokaler Host. Erweiterungen anderer Mods müssen eigene Serverrechte prüfen.</p>
+<h2 id="arcade">Arcade</h2>
+<p>Die Fabrik läuft beim Spielen weiter. Arcade verbraucht keine Ressourcen aus deiner Fabrik. Öffne <strong>Pioneer Arcade</strong> auf dem Desktop oder über <strong>Alle Apps</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Spiel</th>
+<th>Steuerung und Ziel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grid Run</td>
+<td>Alle Zellen einsammeln und den Lift erreichen. Mit WASD, Pfeiltasten oder Klick steuern. F stoppt die Drohnen kurz.</td>
+</tr>
+<tr class="even">
+<td>Factory Idle</td>
+<td>In einer fünfminütigen Schicht Abbau, Schmelzen, Pressen und Verkauf verbessern. Stationen anklicken oder 1–4 verwenden.</td>
+</tr>
+<tr class="odd">
+<td>Rail Rush</td>
+<td>Jeden Zug ans passende Ziel schicken. Weichen mit 1–3 oder per Klick stellen. Drei Fehllieferungen beenden die Runde.</td>
+</tr>
+<tr class="even">
+<td>Factory Snake</td>
+<td>Schrauben sammeln und dem eigenen Band ausweichen. Mit WASD, Pfeiltasten oder Klick steuern.</td>
+</tr>
+<tr class="odd">
+<td>Pipe Puzzle</td>
+<td>Alle Rohre verbinden. Links- und Rechtsklick drehen in entgegengesetzte Richtungen.</td>
+</tr>
+<tr class="even">
+<td>Nobelisk Sweeper</td>
+<td>Sichere Felder mit Linksklick aufdecken. Mit Rechtsklick oder F vermutete Ladungen markieren.</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>P</strong> pausiert. <strong>B</strong> öffnet die Weltrangliste. <strong>Esc</strong> verlässt Arcade. Persönliche Rekorde bleiben lokal. Jede Welt speichert eine eigene Rangliste. Eine laufende Factory-Idle-Schicht produziert beim Spielwechsel weiter und pausiert beim Schliessen von Arcade oder bei Fokusverlust.</p>
+</section>
+<section id="sdk"><span class="tag">03 &nbsp; / &nbsp; Modder-SDK · Local Card v1</span>
+<p>Zeige einen Messwert deiner Satisfactory-Mod auf dem gesenkten Tablet und biete unter <strong>Alle Apps → Mod Apps</strong> eine Detailansicht an. Dieselbe C++-Erweiterung kann ein Widget, eine App oder beides bereitstellen. Das Beispiel zählt Tastendrücke lokal für eine Spielsitzung.</p>
+<p><strong>Funktionsweise.</strong> Pioneer Tablet 0.7.2 findet <code>IPioneerTabletExtensionV1</code> über Unreals Modular Features unter <code>PioneerTablet.LocalCard.v1</code>. Die Schnittstelle benötigt <strong>Core</strong>. Sie kommt ohne Abhängigkeit vom Tablet-Modul, externe Dienste, Ports, Zugangsschlüssel oder Webanfragen aus. Deine Mod kann auch ohne installiertes Tablet laden.</p>
+<h2 id="schichtzähler-ausprobieren">Schichtzähler ausprobieren</h2>
+<ol type="1">
+<li>Kopiere <a href="SDK/PioneerTabletExtension.h" download="PioneerTabletExtension.h">PioneerTabletExtension.h</a> und <a href="SDK/ShiftCounter.h" download="ShiftCounter.h">ShiftCounter.h</a> in dasselbe private Quellverzeichnis deiner C++-Mod. Übernimm den Schnittstellen-Header unverändert. Prüfe, dass dein Modul <code>Core</code> als Abhängigkeit enthält.</li>
+<li>Setze das Include an den Anfang der Datei. Ergänze das Feld und die Aufrufe in deiner Modulklasse. Wenn du die Funktionen bereits implementiert hast, füge die beiden Aufrufe in die bestehenden Funktionen ein und behalte deine bisherige Logik.</li>
+<li>Der Zähler muss während der gesamten Registrierung existieren. Registriere ihn nach der Initialisierung auf dem Spielthread und melde ihn vor der Zerstörung oder dem Entladen wieder ab. Eine lokale Variable in <code>StartupModule</code> würde einen ungültigen Zeiger hinterlassen.</li>
+</ol>
+<pre class="cpp"><code>#include "ShiftCounter.h"
+
+// Innerhalb deiner bestehenden Modulklasse
+FShiftCounter Counter;
+
+void StartupModule() override
+{
+    Counter.RegisterCard();
+}
+
+void ShutdownModule() override
+{
+    Counter.UnregisterCard();
+}</code></pre>
+<ol start="4" type="1">
+<li>Baue deine Mod und lade sie zusammen mit Pioneer Tablet. Rüste das Tablet aus und wähle <strong>Alle Apps → Mod Apps → Schichtzähler → Öffnen</strong>. Nach zwei Klicks auf <strong>+ 1</strong> sollte der Wert <strong>2</strong> erscheinen.</li>
+<li>Wähle unter <strong>Anpassen → Gesenkt</strong> den <strong>Schichtzähler</strong>. Senke das Tablet und prüfe den Wert. Öffne die Karte wieder und klicke auf <strong>Zurücksetzen</strong>. Nach der Aktualisierung sollte auch das Widget <strong>0</strong> anzeigen.</li>
+<li>Ersetze vor der Veröffentlichung <code>Example.ShiftCounter</code> durch eine eindeutige ID wie <code>DeineMod.Schichtzaehler</code>. Behalte diese ID über alle Versionen und Sprachen hinweg bei.</li>
+</ol>
+<h2 id="eigene-karte-entwickeln">Eigene Karte entwickeln</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Methode</th>
+<th>Aufgabe deiner Erweiterung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>StableId() const</code></td>
+<td>Eindeutiger Schlüssel mit 1–64 Zeichen aus Buchstaben, Ziffern, Punkten, Unterstrichen und Bindestrichen. Bei gleicher ID zählt der erste gültige Anbieter.</td>
+</tr>
+<tr class="even">
+<td><code>HasApp() const</code></td>
+<td>Standardwert true. Aktiviert Zeilen und Aktionen. Eine reine Widget-Erweiterung erscheint weiterhin als Zusammenfassung unter Mod Apps.</td>
+</tr>
+<tr class="odd">
+<td><code>HasWidget() const</code></td>
+<td>Standardwert true. Stellt Titel und Wert unter Anpassen bereit, solange ein Widget-Platz für Erweiterungen verfügbar ist.</td>
+</tr>
+<tr class="even">
+<td><code>Read(APlayerController* Viewer, bool German) const</code></td>
+<td>Liefere eine neue <code>FPioneerTabletCardV1</code> mit bereits erfassten Daten. Verwende das Sprachflag für Texte und behalte die ID in jeder Sprache bei.</td>
+</tr>
+<tr class="odd">
+<td><code>Activate(APlayerController* Viewer, int32 Index)</code></td>
+<td>Verarbeite den bei null beginnenden Schaltflächenindex. Prüfe Index, aktuellen Zustand und Rechte bei jeder Aktion. Ignoriere unbekannte Indizes.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Für ein reines Anzeige-Widget ergänzt du diese Methode in der Anbieterklasse und lässt die Schaltflächen weg.</p>
+<pre class="cpp"><code>bool HasApp() const override { return false; }</code></pre>
+<p>Für eine App ohne Widget gibst du stattdessen in <code>HasWidget()</code> den Wert <code>false</code> zurück. Die Karten stehen unter <strong>Mod Apps</strong>. Eigene Slate-Oberflächen und separate App-Kacheln auf der obersten Ebene gehören nicht zu Local Card v1.</p>
+<h3 id="anzeigegrenzen">Anzeigegrenzen</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Feld</th>
+<th>Darstellung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Title</code></td>
+<td>Bis 32 Zeichen. Bei leerem Titel erscheint die stabile ID.</td>
+</tr>
+<tr class="even">
+<td><code>Value</code></td>
+<td>Bis 48 Zeichen. Platziere hier den wichtigsten Messwert mit Einheit.</td>
+</tr>
+<tr class="odd">
+<td><code>Lines</code></td>
+<td>Die ersten 20 Zeilen mit je bis zu 140 Zeichen.</td>
+</tr>
+<tr class="even">
+<td><code>Buttons</code></td>
+<td>Die ersten sechs Beschriftungen mit je bis zu 32 Zeichen. Die Indizes reichen von 0 bis 5.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Das Tablet verarbeitet bis zu <strong>32 Karten</strong> je Aktualisierung. Pro lokalem Profil bleiben <strong>16 Widget-IDs für Erweiterungen</strong> gespeichert. Bei einer fehlenden Mod verschwinden ihre Anzeigedaten. Ihre Zuordnung bleibt reserviert. Verwende bei der Rückkehr dieselbe ID. Erzeuge keine neue ID je Maschine, Spielstand, Spieler oder Installation.</p>
+<h3 id="aktualisierung-und-aktionen">Aktualisierung und Aktionen</h3>
+<p>Das Tablet liest Erweiterungen auf dem lokalen Spielthread. Das geschieht im Betrieb etwa einmal pro Sekunde sowie beim Öffnen und Bedienen. Vor einem Klick kann es die Schaltflächen erneut mit <code>Read</code> prüfen. Nach der Aktion liest es die Karten neu ein. Halte <code>Read</code> kurz und frei von Nebenwirkungen. Erfasse aufwendige Daten separat und liefere den letzten Stand.</p>
+<p>Behalte die Reihenfolge der Aktionen in beiden Sprachen bei. Im Beispiel erhöht Index 0 den Zähler und Index 1 setzt ihn zurück. Prüfe in <code>Activate</code> erneut das Ziel, da es sich inzwischen geändert haben kann. Registriere und entferne Anbieter ausserhalb der Rückrufe. <code>Viewer</code> gehört dem Spiel. Speichere ihn nicht als ungesicherten Rohzeiger.</p>
+<h3 id="mehrspieler-und-speicherung">Mehrspieler und Speicherung</h3>
+<p>Das Beispiel hält den Zähler lokal in der Modulinstanz. Es speichert und synchronisiert ihn nicht. Gemeinsame Daten, Speicherung und Replikation verwaltet deine Mod selbst. Nutze für Änderungen deine bestehende Spielverbindung und prüfe Aufrufer, Ziel, Rechte und Werte auf dem Server. Die integrierten Tablet-Freigaben gelten für die eigene Maschinen- und Gruppensteuerung. Deine Erweiterung erhält dadurch keine zusätzlichen Serverrechte.</p>
+<h2 id="vor-der-veröffentlichung-prüfen">Vor der Veröffentlichung prüfen</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Beobachtung oder Test</th>
+<th>Prüfschritt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kein Eintrag unter Mod Apps</td>
+<td>Modul geladen, einmal registriert und Anbieter noch aktiv? Prüfe Feature-Name, ID-Zeichen, doppelte IDs und die Grenze von 32 Karten.</td>
+</tr>
+<tr class="even">
+<td>Karte sichtbar, Widget fehlt</td>
+<td>Prüfe <code>HasWidget()</code>, reservierte Zuordnungen und die übrigen Plätze derselben Ansicht.</td>
+</tr>
+<tr class="odd">
+<td>Schaltfläche ohne Wirkung</td>
+<td>Prüfe <code>HasApp()</code>, aktuelle Schaltflächenliste, Index ab null, Serverprüfung und den nächsten Messwert.</td>
+</tr>
+<tr class="even">
+<td>Sprachwechsel verändert Aktionen</td>
+<td>Übersetze nur die Texte. Schlüssel und Bedeutung der Schaltflächen bleiben gleich.</td>
+</tr>
+<tr class="odd">
+<td>Tablet fehlt oder Anbieter wird entladen</td>
+<td>Teste den Start ohne Tablet. Melde den Anbieter vor dem Entladen ab. Prüfe nach der Rückkehr mit derselben ID beide Ansichten.</td>
+</tr>
+<tr class="even">
+<td>Gemeinsame Änderungen</td>
+<td>Teste einen berechtigten Spieler und einen Gast, veraltete Ziele und erneutes Verbinden in einer Mehrspielersitzung.</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+</article>
+</div></main>
+<footer><div class="shell"><span>Pioneer Tablet &nbsp; / &nbsp; 0.7.2 &nbsp; · &nbsp; DerDoesewicht</span>
+<a href="https://github.com/DerDoesewicht/PioneerTablet">GitHub ↗</a><a href="https://github.com/DerDoesewicht/PioneerTablet/issues">Fehler melden</a><a href="#top">Nach oben ↑</a>
+</div></footer>
+</body></html>

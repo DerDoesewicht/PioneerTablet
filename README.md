@@ -4,9 +4,9 @@
 
 **A handheld factory dashboard for Satisfactory.** Point at a belt to check throughput, find out why a machine stopped, or open a production plan without leaving the factory floor.
 
-![Pioneer OS on the equipped tablet with twelve favourites and power, machine and notification widgets](docs/images/desktop.png)
+![Pioneer OS with twelve favourite apps, 222 of 459 machines running and four unread notifications](docs/images/en/desktop.webp)
 
-*The three widgets on the right show power, running machines and recent alerts. In this factory, 220 of 459 machines are running. Open Factory Doctor to investigate the others.*
+*Factory Monitor shows 222 of 459 machines running. Open Factory Doctor to see which machines need attention, or select Alerts to read the four new notifications.*
 
 ## Get your first tablet
 
@@ -23,11 +23,13 @@
 | --- | --- |
 | Keep it lowered | See twelve favourite apps and three widgets. Aim at a belt, lift or pipe to see flow and utilisation. |
 | Left-click | Inspect a recognised target or open Pioneer OS. Choose a tile to work on the glass. |
-| Right-click while lowered | Open the window picker for compatible mods. |
+| Right-click while lowered | Open Window selection for compatible mods. |
 | Home or Esc | Return to the desktop or lower the device. A separate mod window uses its own controls. |
 | Ctrl + Shift + Backspace | Close an active tablet interface if it stops accepting input. |
 
-![Lowered tablet showing a working factory in the background and three readings alongside the apps](docs/images/lowered.png)
+![Lowered tablet showing a belt reading of about 0 of 480 items per minute and 0% utilisation](docs/images/en/belt-scanner.webp)
+
+*The belt can carry 480 items per minute. The ~ marks an estimate. Hold the crosshair steady for a few seconds before treating a zero reading as a stoppage.*
 
 Open **Customize** to pick twelve shared favourites and three widgets **per view**. For example, keep power, machine activity and alerts in sight while walking. Switch to storage, rail traffic and a timer when you raise the tablet. A grey choice shows where it is already used. Selecting a free entry changes only that slot.
 

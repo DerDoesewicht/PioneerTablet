@@ -8,6 +8,10 @@ Display a value from your Satisfactory C++ mod on the lowered tablet and let the
 
 ## Try the shift counter
 
+![Mod Apps showing the empty In-game extensions list before a provider registers](../docs/images/en/mod-apps.webp)
+
+*Before registration, Mod Apps shows an empty list. After step 4, look for Shift counter here.*
+
 1. Copy [PioneerTabletExtension.h](PioneerTabletExtension.h) and [ShiftCounter.h](ShiftCounter.h) into the same private source directory of your existing C++ mod. Keep the interface header unchanged. Check that `Core` is in your module dependencies.
 2. Add the include at file scope. Put the member and lifecycle calls inside your module. If you already implement these functions, merge the two calls into them and keep your existing logic.
 3. Use one long-lived counter per registration. Register on the game thread after initialisation and unregister before destruction or unloading. A temporary variable in `StartupModule` would leave a dangling pointer.

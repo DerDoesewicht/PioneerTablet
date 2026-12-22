@@ -14,6 +14,10 @@ A line producing modular frames has slowed down. Before changing the clock on an
 
 You can save up to 24 circular groups per world. They span all floors and may overlap. Deleting a group leaves its machines in place. Clock adjustments respect the machine’s current limits and can take effect on the next cycle.
 
+![Factory Doctor listing copper smelters with blocked outputs, coordinates and Details buttons](images/en/factory-doctor.webp)
+
+*These smelters have copper ingots waiting at the output. Select Details, then follow the outgoing belt to see whether the next container is full.*
+
 ### Read the meter
 
 | Target | Reading |
@@ -24,29 +28,27 @@ You can save up to 24 circular groups per world. They span all floors and may ov
 
 Very short segments, low frame rates and delayed multiplayer data can affect readings. The meter leaves items and fluids untouched.
 
-## Desktop and windows
+![Smart Scanner targeting an Industrial Storage Container with the prompt Left-click for contents](images/en/storage-scanner.webp)
 
-![App and widget dropdowns for the open and lowered layouts](images/customize.png)
+*Aim at a storage container and left-click to inspect its contents on the tablet. Press E to configure the container itself.*
+
+## Desktop and windows
 
 Choose **Customize**. Both views share twelve favourite tiles. Pick three widgets separately under **Open** and **Lowered**. A grey entry tells you which slot already uses that choice. To move an app from slot 12 to slot 1, first replace it in slot 12 with an unused app. It will then be available in slot 1.
 
 The nine built-in widgets cover power, production, notifications, rail traffic, notes, timer, chat, achievements and storage. Other mods can add widgets. **Copy open to lowered** copies the three choices once. **Reset all** restores both layouts and the shared favourites.
 
-![Right-click opens the window picker with the alternate Open on tablet action](images/window-picker.png)
+![Window selection with Open on tablet buttons beneath Production Planner, Storage Control and Train Control](images/en/window-selection.webp)
 
-With the tablet lowered, **right-click** to open the window picker. Choose a compatible app to launch its own window, or select **Open on tablet** below the tile. In the normal desktop the default is reversed. The lowered screen displays readings and does not accept tile clicks.
+With the tablet lowered, **right-click** to open Window selection. Choose a compatible app to launch its own window, or select **Open on tablet** below the tile. On the desktop, the tile opens the app on the tablet and the button opens a separate window. The lowered screen displays readings and does not accept tile clicks.
 
 ## All apps
 
-![The first part of All apps, with optional integrations and built-in tools](images/apps.png)
-
-The top row contains the optional **Production Planner**, **Storage Control**, **Train Control** and **Sign Control** integrations. Unavailable entries stay dimmed. Sign Control exposes visibility settings. Use the sign’s own interface to edit its text.
+Open All apps to find the optional **Production Planner**, **Storage Control**, **Train Control** and **Sign Control** integrations. Unavailable entries stay dimmed. Sign Control exposes visibility settings. Use the sign’s own interface to edit its text.
 
 **Factory Monitor** lists up to 24 recipes, prioritising inactive machines. Use the list to decide where to investigate. **Power Control** shows production, use, capacity, storage and trips. Its totals can combine disconnected grids, so check the individual grid before changing a build.
 
 **Pioneer Maps** shows your position and facing direction. Drag to pan and scroll to zoom. Toggle foundations, buildings, storage, belts, pipes, power, tracks, traffic, terrain and resource nodes independently. Choose **Rescan** after construction or demolition. Distant objects that the client has not loaded may be missing. For an editable project boundary, use Production Planner’s area editor.
-
-![More apps, including Gallery, Achievements, Factory Doctor, Remote Control, Factory Manager, Smart Scanner and Mod Apps](images/apps-more.png)
 
 | App | What it stores or displays |
 | --- | --- |
@@ -57,13 +59,13 @@ The top row contains the optional **Production Planner**, **Storage Control**, *
 | Achievements | Six local badges for production and Arcade progress. |
 | Mod Apps | Cards registered by other mods. If no provider is active, the list is empty. See the [SDK](../SDK/README.md). |
 
+![Mod Apps showing the empty In-game extensions list before a provider registers](images/en/mod-apps.webp)
+
 ## Notifications and settings
 
-![Train service issues and storage requests in the notification list](images/notifications.png)
+![Pioneer OS notification history with four restock requests, Mute HUD alerts and Clear history](images/en/notifications.webp)
 
 **Notifications** keeps the latest 32 events in the session. Look for rail faults, low grid reserve, timer events, chat or supply requests from compatible Storage Control versions. Cleared demand means the rule no longer needs goods. It does not identify the delivery source. Mute HUD alerts without clearing the history. Factory reports typically refresh every few seconds.
-
-![Settings with orange theme, 90 percent brightness, game language and light reading motion](images/settings.png)
 
 **Settings** saves the orange or blue theme, brightness from 35% to 100%, reading motion and language locally. Choose English, German or the game language. If focus gets stuck, press **Ctrl + Shift + Backspace** while the tablet is active.
 
@@ -85,6 +87,8 @@ Configuration grants apply across worlds on that server. To revoke access, remov
 ## Arcade
 
 The factory keeps running while you play. Arcade does not consume factory resources. Open **Pioneer Arcade** from the desktop or **All apps**.
+
+![Factory Snake in Pioneer Arcade with the bolt, conveyor belt, arrow controls and Start button](images/en/factory-snake.webp)
 
 | Game | Controls and goal |
 | --- | --- |
